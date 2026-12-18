@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "972064430927",
+    "project_id": "zevro-e3497",
+    "storage_bucket": "zevro-e3497.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:972064430927:android:313009e6fbf6fba954c33a",
+        "android_client_info": {
+          "package_name": "com.zevro.zevro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDG0CNAX0QbIdZDRyxQz6opdqQ_u5HK5U0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

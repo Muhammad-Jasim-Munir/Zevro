@@ -1,0 +1,43 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Python / AI
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env
+*.egg-info/
+.ipynb_checkpoints/
+ai_engine/data/raw/*
+!ai_engine/data/raw/.gitkeep
+ai_engine/data/processed/*
+!ai_engine/data/processed/.gitkeep
+ai_engine/models/*.keras
+ai_engine/models/*.h5
+ai_engine/models/*.pkl
+!ai_engine/models/.gitkeep
+
+# Flutter / Android
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/.packages
+mobile_app/build/
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+mobile_app/android/key.properties
+mobile_app/android/*.jks
+mobile_app/android/*.keystore
+
+# Firebase & Secrets (NEVER commit service account keys)
+*firebase-adminsdk*.json
+serviceAccountKey.json
+.firebase/
+firebase-debug.log
+firestore-debug.log

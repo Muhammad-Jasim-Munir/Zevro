@@ -1,0 +1,14 @@
+services:
+  ai_api:
+    build:
+      context: ./ai_api
+      dockerfile: Dockerfile
+    container_name: zevro-ai-api
+    ports:
+      - "8000:7860"
+    environment:
+      - PORT=7860
+      - MODEL_DIR=/app/models
+    volumes:
+      - ./ai_engine/models:/app/models:ro
+    restart: unless-stopped
