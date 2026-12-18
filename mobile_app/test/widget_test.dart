@@ -1,30 +1,50 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zevro/core/theme/app_theme.dart';
+import 'package:zevro/features/authentication/presentation/admin_login_screen.dart';
+import 'package:zevro/features/authentication/presentation/onboarding_screen.dart';
+import 'package:zevro/features/authentication/presentation/splash_screen.dart';
+import 'package:zevro/features/authentication/presentation/user_login_screen.dart';
 
-import 'package:zevro/main.dart';
+Widget _wrap(Widget child) {
+  return ProviderScope(
+    child: MaterialApp(
+      theme: AppTheme.lightTheme,
+      home: child,
+    ),
+  );
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('SplashScreen renders Zevro branding', (tester) async {
+    await tester.pumpWidget(_wrap(const SplashScreen(autoNavigate: false)));
+    expect(find.text('Zevro'), findsOneWidget);
+    expect(find.text('Discover. Play. Enjoy.'), findsOneWidget);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('OnboardingScreen renders welcome and advances to preferences',
+      (tester) async {
+    await tester.pumpWidget(_wrap(const OnboardingScreen()));
+    expect(find.text('Your Gaming\nDiscovery Hub'), findsOneWidget);
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tune Your AI Taste'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('UserLoginScreen renders login fields and admin link',
+      (tester) async {
+    await tester.pumpWidget(_wrap(const UserLoginScreen()));
+    expect(find.text('Welcome Back'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('Admin Panel Login'), findsOneWidget);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('AdminLoginScreen renders secure access screen', (tester) async {
+    await tester.pumpWidget(_wrap(const AdminLoginScreen()));
+    expect(find.text('Zevro'), findsOneWidget);
+    expect(find.text('Admin'), findsOneWidget);
+    expect(find.text('Secure Access'), findsOneWidget);
+    expect(find.text('Back to App'), findsOneWidget);
   });
 }
